@@ -1,4 +1,4 @@
-# Portfolio of Rao Munib Zia
+# Portfolio of Rao Muneeb Zia
 
 The files behind [my portfolio website](https://muneebrao5599-cyber.github.io). Plain HTML and CSS.
 
