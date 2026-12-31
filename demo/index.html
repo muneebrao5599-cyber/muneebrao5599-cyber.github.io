@@ -10,6 +10,7 @@
 .demo { display: grid; grid-template-columns: auto minmax(0, 34rem); justify-content: center; align-items: center; gap: 32px clamp(32px, 6vw, 96px); padding: 8px var(--edge) 56px; }
 .demo video { width: auto; height: min(82vh, 860px); aspect-ratio: 9 / 16; background: #000; }
 .demo h1 { font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
+.demo .tag { display: inline-block; margin: 0 0 16px; padding: 5px 12px; background: var(--ink); color: #fff; font-size: .95rem; font-weight: 650; }
 .demo p { margin-top: 20px; }
 .demo .fine { color: var(--soft); font-size: .92rem; }
 video::cue { font-family: "Schibsted Grotesk", Arial, sans-serif; background: rgba(0,0,0,.72); color: #fff; }
@@ -18,17 +19,17 @@ video::cue { font-family: "Schibsted Grotesk", Arial, sans-serif; background: rg
 <header class="bar"><a class="name" href="../">Rao Muneeb Zia</a><nav aria-label="Main"><a href="../#videos">Videos</a><a href="../#services">Services</a><a href="../#contact">Contact</a></nav></header>
 <main class="demo">
   <video id="film" controls playsinline preload="metadata" poster="poster.jpg" width="1080" height="1920" aria-label="Muneeb face cream demo ad"><track kind="captions" src="captions.vtt" srclang="en" label="English" default></video>
-  <div><h1>Muneeb face cream, a demo ad</h1>
-    <p>I made this 70-second ad myself with AI, from the prompts to the final edit. It has an AI presenter, product animation, a voice-over and subtitles.</p>
-    <p class="fine">The presenter is AI-generated and the cream is a made-up test product.</p>
+  <div><p class="tag">AI avatar presenter</p><h1>Muneeb face cream, a demo ad</h1>
+    <p>I made this 70-second ad myself with AI, from the prompts to the final edit. The woman on screen is an AI avatar, not a real person. The ad also has product animation, a voice-over and subtitles.</p>
+    <p class="fine">The cream is a made-up test product.</p>
     <p class="actions"><a class="button" href="../">See my portfolio</a><a href="../cv-content.pdf">Download my CV</a></p></div>
 </main>
 <script src="hls.min.js"></script>
 <script>
 (function () {
-  var v = document.getElementById('film'), src = 'video.m3u8';
+  var v = document.getElementById('film'), src = 'master.m3u8';
   if (window.Hls && Hls.isSupported()) {
-    var h = new Hls({ maxBufferLength: 10 }), tries = 0;
+    var h = new Hls({ maxBufferLength: 10, abrEwmaDefaultEstimate: 1800000 }), tries = 0;
     h.on(Hls.Events.ERROR, function (e, d) {
       if (!d.fatal || tries++ > 4) return;
       if (d.type === Hls.ErrorTypes.MEDIA_ERROR) h.recoverMediaError(); else setTimeout(function () { h.startLoad(); }, 800);
